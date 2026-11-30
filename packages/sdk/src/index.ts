@@ -10,7 +10,7 @@
 export interface NuggetOptions {
   /** Defaults to process.env.NUGGET_API_KEY. Without a key, nugget() is a no-op. */
   apiKey?: string;
-  /** Defaults to process.env.NUGGET_ENDPOINT or https://nugget.dev/api/v1/ingest */
+  /** Defaults to process.env.NUGGET_ENDPOINT or https://nugget-five.vercel.app/api/v1/ingest */
   endpoint?: string;
   /** Fraction of calls to copy, 0..1. Default 1. */
   sampleRate?: number;
@@ -136,7 +136,7 @@ function wrapObject<T extends object>(target: T, path: string, capture: (c: Capt
 export function nugget<T extends object>(client: T, options: NuggetOptions = {}): T {
   const apiKey = options.apiKey ?? env("NUGGET_API_KEY");
   if (!apiKey) return client;
-  const endpoint = options.endpoint ?? env("NUGGET_ENDPOINT") ?? "https://nugget.dev/api/v1/ingest";
+  const endpoint = options.endpoint ?? env("NUGGET_ENDPOINT") ?? "https://nugget-five.vercel.app/api/v1/ingest";
   const key = `${endpoint}|${apiKey}`;
   let shipper = shippers.get(key);
   if (!shipper) shippers.set(key, (shipper = new Shipper({ ...options, apiKey, endpoint, maxQueue: options.maxQueue ?? 1000, flushIntervalMs: options.flushIntervalMs ?? 2000 })));

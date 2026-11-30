@@ -32,7 +32,7 @@ import { nugget } from "@nuggetai/sdk";
 const ai = nugget(new OpenAI()); // every call below stays the same
 ```
 
-Set `NUGGET_API_KEY` (from the dashboard) and `NUGGET_ENDPOINT` on your server.
+Set `NUGGET_API_KEY` from the dashboard at https://nugget-five.vercel.app on your server.
 
 - **Not in your request path.** Calls go straight to your provider; a copy is queued after the response and sent in batches.
 - **Fail-open.** Without a key the client is returned untouched. If Nugget is down, nothing in your app changes.

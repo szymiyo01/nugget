@@ -52,7 +52,7 @@ pre{margin:6px 0 0;background:var(--card);border:1px solid var(--hl);border-radi
 <div class="stat"><small>Movable spend, per month</small><b>${usd(r.monthlyMovableUsd)}</b></div>
 </div>
 <div class="table"><div class="head"><span>Job</span><span>Calls</span><span>Share</span><span>Spend</span><span>Verdict</span></div>${rows}</div>
-<div class="cta"><div><b>Next: train and prove them</b><div style="color:var(--tx2);font-size:14px">Nugget Cloud trains a small model per job and grades it against yours before you switch.</div></div><a href="https://nugget-ai.vercel.app">Open Nugget Cloud</a></div>
+<div class="cta"><div><b>Next: train and prove them</b><div style="color:var(--tx2);font-size:14px">Nugget Cloud trains a small model per job and grades it against yours before you switch.</div></div><a href="https://nugget-five.vercel.app">Open Nugget Cloud</a></div>
 <p class="foot">Prices are list-price estimates${r.unknownPriceModels.length ? `; unknown prices for ${esc(r.unknownPriceModels.join(", "))} used $1/$4 per 1M tokens` : ""}. Verdicts are a first pass; every nugget is graded on your traffic before it serves a call.</p>
 </div></body></html>`;
 }

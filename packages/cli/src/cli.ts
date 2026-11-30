@@ -140,7 +140,7 @@ function main() {
     writeFileSync(file, renderHtml(report));
     console.log(`  Report: ${bold(file)}  ${dim("open it in your browser")}`);
   }
-  console.log(dim("  Train and serve these jobs with Nugget Cloud: https://nugget-ai.vercel.app\n"));
+  console.log(dim("  Train and serve these jobs with Nugget Cloud: https://nugget-five.vercel.app\n"));
 }
 
 main();
