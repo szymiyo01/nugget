@@ -18,7 +18,7 @@ export default function Login() {
   return (
     <main className="auth">
       <div className="card">
-        <a className="logo" href="/"><span className="nug" />nugget</a>
+        <a className="logo" href="/"><img className="lm" src="/logo.svg" alt="" />nugget</a>
         {state === "sent" ? (
           <>
             <h1>Check your email</h1>
