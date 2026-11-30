@@ -1,0 +1,29 @@
+{
+  "name": "@nuggetai/sdk",
+  "version": "0.1.0",
+  "description": "Wrap your OpenAI, Anthropic or Gemini client so Nugget can learn your repeated AI calls. Async and fail-open.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "openai": "^4.104.0"
+  }
+}

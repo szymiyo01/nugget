@@ -1,0 +1,16 @@
+{
+  "name": "nuggetai",
+  "version": "0.1.0",
+  "description": "Find the repeated jobs in your LLM logs and what a small model could take over. Runs locally.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "nugget": "./dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": { "@nuggetai/core": "workspace:*" }
+}

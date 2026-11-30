@@ -1,0 +1,16 @@
+{
+  "name": "@nuggetai/core",
+  "version": "0.1.0",
+  "description": "Finds the repeated jobs in your LLM traffic and scores which ones a small model can take",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  }
+}
