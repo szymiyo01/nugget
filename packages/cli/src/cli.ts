@@ -13,10 +13,11 @@ const HELP = `
 ${bold("nugget")} ${dim(`v${VERSION}`)}  find the AI calls a small model could take over
 
 ${bold("Usage")}
-  npx nuggetai learn <path> [options]
+  npx nuggetai learn [path] [options]
 
-  <path>   A .jsonl or .json file, or a folder of them. Each record is a request/response pair
-           from OpenAI (chat or responses), Anthropic, Gemini, or {input, output, model}.
+  [path]   A .jsonl or .json file, or a folder of them. Defaults to .nugget, where @nuggetai/sdk
+           writes its captures. Records can also be request/response pairs from OpenAI
+           (chat or responses), Anthropic, Gemini, or simple {input, output, model} objects.
 
 ${bold("Options")}
   --html <file>     Write an HTML report (default: nugget-report.html)
@@ -115,11 +116,13 @@ function main() {
   if (!cmd || cmd === "-h" || cmd === "--help" || o.help) return console.log(HELP);
   if (cmd === "--version" || cmd === "-v") return console.log(VERSION);
   if (cmd !== "learn") { console.error(red(`Unknown command "${cmd}".`) + HELP); process.exit(1); }
-  const target = pos[0];
-  if (!target) { console.error(red("Give a file or folder of logs, e.g. npx nuggetai learn ./logs")); process.exit(1); }
+  const target = pos[0] ?? ".nugget";
 
   let paths: string[];
-  try { paths = files(resolve(target)); } catch { console.error(red(`Can't read ${target}`)); process.exit(1); }
+  try { paths = files(resolve(target)); } catch {
+    console.error(red(`Can't read ${target}.`) + (pos[0] ? "" : ` Wrap your client with @nuggetai/sdk to start collecting calls there, or pass a folder of logs.`));
+    process.exit(1);
+  }
   if (!paths.length) { console.error(red(`No .jsonl or .json files in ${target}`)); process.exit(1); }
 
   let prices: PriceTable | undefined;
@@ -140,7 +143,7 @@ function main() {
     writeFileSync(file, renderHtml(report));
     console.log(`  Report: ${bold(file)}  ${dim("open it in your browser")}`);
   }
-  console.log(dim("  Train and serve these jobs with Nugget Cloud: https://nugget-five.vercel.app\n"));
+  console.log(dim("  Docs and roadmap: https://github.com/szymiyo01/nugget\n"));
 }
 
 main();

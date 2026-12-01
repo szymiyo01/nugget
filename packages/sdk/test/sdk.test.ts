@@ -1,4 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import OpenAI from "openai";
 import { nugget, flush } from "../src";
 
@@ -14,9 +17,21 @@ const openaiWith = (impl: (url: string, init: any) => Promise<Response>) =>
 const completion = { id: "c1", object: "chat.completion", created: 1, model: "gpt-4o", choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "billing" } }], usage: { prompt_tokens: 10, completion_tokens: 1, total_tokens: 11 } };
 
 describe("nugget()", () => {
-  it("returns the client untouched without an API key", () => {
+  it("returns the client untouched when disabled", () => {
     const c = openaiWith(async () => new Response("{}"));
-    expect(nugget(c)).toBe(c);
+    expect(nugget(c, { enabled: false })).toBe(c);
+  });
+
+  it("writes captures to local JSONL by default", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "nugget-"));
+    const ai = nugget(openaiWith(async () => new Response(JSON.stringify(completion), { headers: { "content-type": "application/json" } })), { dir });
+    await ai.chat.completions.create({ model: "gpt-4o", messages: [{ role: "system", content: "Classify the ticket" }, { role: "user", content: "charged twice" }] });
+    await new Promise((r) => setTimeout(r, 0));
+    await flush();
+    const files = readdirSync(dir);
+    expect(files[0]).toMatch(/^calls-\d{4}-\d{2}-\d{2}\.jsonl$/);
+    const rec = JSON.parse(readFileSync(join(dir, files[0]!), "utf8").trim());
+    expect(rec).toMatchObject({ provider: "openai", method: "chat.completions.create" });
   });
 
   it("passes the real OpenAI response through and ships a copy in the background", async () => {

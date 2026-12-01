@@ -15,7 +15,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -25,5 +26,20 @@
   },
   "devDependencies": {
     "openai": "^4.104.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/szymiyo01/nugget.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/szymiyo01/nugget#readme",
+  "keywords": [
+    "llm",
+    "openai",
+    "anthropic",
+    "gemini",
+    "distillation",
+    "small-models",
+    "cost"
+  ]
 }

@@ -4,13 +4,35 @@
   "description": "Find the repeated jobs in your LLM logs and what a small model could take over. Runs locally.",
   "license": "Apache-2.0",
   "type": "module",
-  "bin": { "nugget": "./dist/cli.js" },
-  "files": ["dist"],
+  "bin": {
+    "nugget": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsup",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {},
-  "devDependencies": { "@nuggetai/core": "workspace:*" }
+  "devDependencies": {
+    "@nuggetai/core": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/szymiyo01/nugget.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/szymiyo01/nugget#readme",
+  "keywords": [
+    "llm",
+    "openai",
+    "anthropic",
+    "gemini",
+    "distillation",
+    "small-models",
+    "cost"
+  ]
 }

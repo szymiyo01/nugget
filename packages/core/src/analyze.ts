@@ -11,7 +11,7 @@ export interface AnalyzeOptions {
 }
 
 const VERBS = ["classify", "categorize", "extract", "summarize", "translate", "tag", "label", "detect", "moderate", "route", "rewrite", "generate", "answer", "write", "convert", "parse", "score", "rank", "pick", "choose", "select", "match", "normalize", "triage", "draft", "review", "check", "validate", "identify", "predict", "map", "split", "clean", "format", "describe", "explain", "reply", "respond", "create", "evaluate", "grade", "compare", "recommend", "decide"];
-const STOP = new Set(["the", "a", "an", "this", "that", "these", "following", "given", "user", "user's", "each", "every", "incoming", "provided", "input", "into", "from", "of", "for", "to", "and", "or", "in", "on", "as", "with", "your", "our", "its", "it", "them", "any", "all", "one", "short", "brief", "concise", "following:"]);
+const STOP = new Set(["the", "a", "an", "this", "that", "these", "following", "given", "user", "user's", "each", "every", "incoming", "provided", "input", "into", "from", "of", "for", "to", "and", "or", "in", "on", "as", "with", "your", "our", "its", "it", "them", "any", "all", "one", "short", "brief", "concise", "following:", "warm", "personal", "friendly", "polite", "detailed", "clear", "professional", "helpful", "new", "good", "simple", "single", "best", "correct", "accurate", "appropriate", "relevant"]);
 
 export function jobName(c: Call): string {
   if (c.job) return c.job;
@@ -27,7 +27,7 @@ export function jobName(c: Call): string {
     for (let j = i + 1; j < words.length && nouns.length < 2; j++) {
       const n = words[j]!;
       if (STOP.has(n)) { if (nouns.length) break; continue; }
-      if (VERBS.includes(n)) break;
+      if (VERBS.includes(n) && nouns.length) break;
       nouns.push(n.replace(/'s$/, "").replace(/ies$/, "y").replace(/([^s])s$/, "$1"));
     }
     if (nouns.length) return `${verb}_${nouns.join("_")}`;
